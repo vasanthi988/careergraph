@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CareerGraph - Job Matching</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>CareerGraph</h1>
+
+            <p>
+                AI-Powered Career and Job Matching
+            </p>
+        </header>
+
+
+        <section class="card">
+
+            <h2>Find Matching Jobs</h2>
+
+            <form action="/match"
+                  method="POST">
+
+                <label for="candidate_name">
+                    Select Candidate
+                </label>
+
+                <select name="candidate_name"
+                        id="candidate_name"
+                        required>
+
+                    <option value="">
+                        -- Select Candidate --
+                    </option>
+
+                    {% for candidate in candidates %}
+
+                    <option value="{{ candidate }}"
+                        {% if selected_candidate == candidate %}
+                            selected
+                        {% endif %}>
+
+                        {{ candidate }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit">
+                    Find Matching Jobs
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% if selected_candidate %}
+
+        <section class="card">
+
+            <h2>
+                Candidate:
+                {{ selected_candidate }}
+            </h2>
+
+
+            <h3>Skills</h3>
+
+            <div class="skills">
+
+                {% for skill in skills %}
+
+                <span class="skill">
+                    {{ skill }}
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2>Recommended Jobs</h2>
+
+            {% if matches %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Job</th>
+                            <th>Company</th>
+                            <th>Matched Skills</th>
+                            <th>Total Skills</th>
+                            <th>Match</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for match in matches %}
+
+                        <tr>
+
+                            <td>
+                                {{ match.job }}
+                            </td>
+
+                            <td>
+                                {{ match.company }}
+                            </td>
+
+                            <td>
+                                {{ match.matched_skills }}
+                            </td>
+
+                            <td>
+                                {{ match.total_required_skills }}
+                            </td>
+
+                            <td>
+
+                                <strong>
+                                    {{ "%.2f"|format(
+                                        match.match_percentage
+                                    ) }}%
+                                </strong>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <p>
+                No matching jobs found.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+
+        <section class="card">
+
+            <h2>Available Jobs</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Job</th>
+                            <th>Company</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for job in jobs %}
+
+                        <tr>
+
+                            <td>
+                                {{ job.title }}
+                            </td>
+
+                            <td>
+                                {{ job.company }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            <p>
+                CareerGraph &copy; 2026
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
